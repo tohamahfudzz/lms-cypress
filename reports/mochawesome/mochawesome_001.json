@@ -1,0 +1,255 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 8,
+    "passes": 4,
+    "pending": 0,
+    "failures": 4,
+    "start": "2026-12-12T14:44:15.288Z",
+    "end": "2026-12-12T14:45:48.988Z",
+    "duration": 93700,
+    "testsRegistered": 8,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bf839ba1-b407-43ad-b1f0-76b5adbfa7a9",
+      "title": "",
+      "fullFile": "cypress\\e2e\\02-admin-pengguna.cy.js",
+      "file": "cypress\\e2e\\02-admin-pengguna.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+          "title": "F2 - Kelola Pengguna (Admin)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC-10 Admin menambah siswa dengan data valid",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-10 Admin menambah siswa dengan data valid",
+              "timedOut": null,
+              "duration": 8381,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const alertStub = cy.stub().as(\"alert\");\ncy.on(\"window:alert\", alertStub);\ncy.intercept(\"POST\", \"**/backend/api/siswa/create.php\").as(\"create\");\nbukaHalaman();\nisiFormSiswa(siswa);\ncy.get(\"#createSiswaButton\").click();\nperluCleanup = true;\ncy.wait(\"@create\").its(\"response.statusCode\").should(\"be.oneOf\", [200, 201]);\ncy.get(\"@alert\").should(\"have.been.calledWithMatch\", /BERHASIL/);\n// siswa baru muncul di tabel\ncy.get(\"#siswaTableBody\").should(\"contain.text\", siswa.kode).and(\"contain.text\", siswa.nama);\n// form dikosongkan setelah sukses\ncy.get(\"#kodeSiswa\").should(\"have.value\", \"\");",
+              "err": {},
+              "uuid": "3135cef3-7794-453e-985e-e2687bfe21a6",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-11 Tambah siswa dengan format email tidak valid ditolak",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-11 Tambah siswa dengan format email tidak valid ditolak",
+              "timedOut": null,
+              "duration": 1799,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const alertStub = cy.stub().as(\"alert\");\ncy.on(\"window:alert\", alertStub);\ncy.intercept(\"POST\", \"**/backend/api/siswa/create.php\").as(\"create\");\nbukaHalaman();\nisiFormSiswa(_objectSpread(_objectSpread({}, siswa), {}, {\n  email: \"bukan-email\"\n}));\ncy.get(\"#createSiswaButton\").click();\ncy.get(\"@alert\").should(\"have.been.calledWithMatch\", /Format email tidak valid\\./);\ncy.get(\"@create.all\").should(\"have.length\", 0); // tidak ada request ke server",
+              "err": {},
+              "uuid": "548cbc65-15e9-4207-86d1-5fa9f6055c09",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-12 Tambah siswa dengan semua kolom kosong ditolak",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-12 Tambah siswa dengan semua kolom kosong ditolak",
+              "timedOut": null,
+              "duration": 995,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const alertStub = cy.stub().as(\"alert\");\ncy.on(\"window:alert\", alertStub);\ncy.intercept(\"POST\", \"**/backend/api/siswa/create.php\").as(\"create\");\nbukaHalaman();\ncy.get(\"#createSiswaButton\").click();\ncy.get(\"@alert\").should(\"have.been.calledWithMatch\", /Semua kolom wajib diisi\\./);\ncy.get(\"@create.all\").should(\"have.length\", 0);",
+              "err": {},
+              "uuid": "a7809e55-e596-4ef8-9b29-1b390f1b9d44",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-13 Pencarian tabel siswa berdasarkan nama menampilkan baris yang cocok saja",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-13 Pencarian tabel siswa berdasarkan nama menampilkan baris yang cocok saja",
+              "timedOut": null,
+              "duration": 9576,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "siapkanSiswaLalubuka();\ncy.get(\"#sectionTabelSiswa input[type='search']\").type(siswa.sufiks);\ncy.get(\"#siswaTableBody tr:visible\").should(\"have.length\", 1).and(\"contain.text\", siswa.nama).and(\"contain.text\", siswa.kode);",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200",
+                "estack": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200\n    at siapkanSiswaLalubuka (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:48:43)\n    at Context.eval (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:110:4)",
+                "diff": "- 201\n+ 200\n"
+              },
+              "uuid": "ffa79ad6-588d-44ef-abeb-69acce72ec68",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-14 Pencarian siswa tanpa hasil menampilkan 'Tidak ada data yang cocok.'",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-14 Pencarian siswa tanpa hasil menampilkan 'Tidak ada data yang cocok.'",
+              "timedOut": null,
+              "duration": 957,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "bukaHalaman();\ncy.get(\"#sectionTabelSiswa input[type='search']\").type(\"zzz-tidak-ada-99999\");\ncy.get(\"#siswaTableBody\").should(\"contain.text\", \"Tidak ada data yang cocok.\");\ncy.get(\"#siswaTableBody .btn-hapus-pengguna:visible\").should(\"not.exist\");",
+              "err": {},
+              "uuid": "0208e759-43c8-411b-897d-6c2d30b4d8ab",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-15 Hapus pengguna dibatalkan pada dialog konfirmasi, data tetap ada",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-15 Hapus pengguna dibatalkan pada dialog konfirmasi, data tetap ada",
+              "timedOut": null,
+              "duration": 9191,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept(\"POST\", \"**/backend/api/admin/pengguna/delete.php\").as(\"hapus\");\nsiapkanSiswaLalubuka();\nconst confirmStub = cy.stub().returns(false).as(\"confirm\"); // klik \"Cancel\"\ncy.on(\"window:confirm\", confirmStub);\ncy.get(\"#sectionTabelSiswa input[type='search']\").type(siswa.sufiks);\ncy.get(\"#siswaTableBody tr:visible .btn-hapus-pengguna\").click();\n// teks konfirmasi sesuai rancangan: \"Apakah anda ingin menghapus pengguna [nama] [kode]?\"\ncy.get(\"@confirm\").should(\"have.been.calledWith\", `Apakah anda ingin menghapus pengguna ${siswa.nama} ${siswa.kode}?`);\ncy.get(\"@hapus.all\").should(\"have.length\", 0); // tidak ada request hapus\ncy.get(\"#siswaTableBody\").should(\"contain.text\", siswa.kode); // baris masih ada",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200",
+                "estack": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200\n    at siapkanSiswaLalubuka (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:48:43)\n    at Context.eval (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:133:4)",
+                "diff": "- 201\n+ 200\n"
+              },
+              "uuid": "ed2bdb01-4dd1-4c13-aa44-dc6104b43b0d",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-16 Hapus pengguna dikonfirmasi menghapus siswa dari tabel",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-16 Hapus pengguna dikonfirmasi menghapus siswa dari tabel",
+              "timedOut": null,
+              "duration": 10566,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept(\"POST\", \"**/backend/api/admin/pengguna/delete.php\").as(\"hapus\");\nsiapkanSiswaLalubuka();\ncy.on(\"window:confirm\", () => true); // klik \"OK\"\ncy.get(\"#sectionTabelSiswa input[type='search']\").type(siswa.sufiks);\ncy.get(\"#siswaTableBody tr:visible .btn-hapus-pengguna\").click();\ncy.wait(\"@hapus\").its(\"response.statusCode\").should(\"eq\", 200);\ncy.get(\"#siswaMessage\").should(\"not.have.attr\", \"hidden\").and(\"have.attr\", \"data-type\", \"success\");\ncy.get(\"#siswaTableBody\").should(\"not.contain.text\", siswa.kode);\nperluCleanup = false; // sudah terhapus oleh test ini",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200",
+                "estack": "AssertionError: Timed out retrying after 8000ms: expected 201 to equal 200\n    at siapkanSiswaLalubuka (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:48:43)\n    at Context.eval (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:152:4)",
+                "diff": "- 201\n+ 200\n"
+              },
+              "uuid": "7edabac4-1423-4bb4-be87-7a2fa4c427c3",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-17 Pencarian tabel pengajar menyaring baris sesuai kata kunci",
+              "fullTitle": "F2 - Kelola Pengguna (Admin) TC-17 Pencarian tabel pengajar menyaring baris sesuai kata kunci",
+              "timedOut": null,
+              "duration": 10445,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "bukaHalaman();\ncy.get(\"#sectionTabelPengajar input[type='search']\").type(\"zzz-tidak-ada-99999\");\ncy.get(\"#pengajarTableBody\").should(\"contain.text\", \"Tidak ada data yang cocok.\");",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 8000ms: expected '<tbody#pengajarTableBody>' to contain text 'Tidak ada data yang cocok.', but the text was '14400alertHapus24444pengajarHapus'",
+                "estack": "AssertionError: Timed out retrying after 8000ms: expected '<tbody#pengajarTableBody>' to contain text 'Tidak ada data yang cocok.', but the text was '14400alertHapus24444pengajarHapus'\n    at Context.eval (webpack://lms-cypress-tests/./cypress/e2e/02-admin-pengguna.cy.js:173:33)",
+                "diff": "- '14400alertHapus24444pengajarHapus'\n+ 'Tidak ada data yang cocok.'\n"
+              },
+              "uuid": "1922bea1-14fd-42d0-a75f-bbfa9fa74cc2",
+              "parentUUID": "98827c6d-3903-44f9-961b-f7605bd19ac8",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3135cef3-7794-453e-985e-e2687bfe21a6",
+            "548cbc65-15e9-4207-86d1-5fa9f6055c09",
+            "a7809e55-e596-4ef8-9b29-1b390f1b9d44",
+            "0208e759-43c8-411b-897d-6c2d30b4d8ab"
+          ],
+          "failures": [
+            "ffa79ad6-588d-44ef-abeb-69acce72ec68",
+            "ed2bdb01-4dd1-4c13-aa44-dc6104b43b0d",
+            "7edabac4-1423-4bb4-be87-7a2fa4c427c3",
+            "1922bea1-14fd-42d0-a75f-bbfa9fa74cc2"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 51910,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

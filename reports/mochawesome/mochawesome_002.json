@@ -1,0 +1,143 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-12T14:46:33.703Z",
+    "end": "2026-12-12T14:46:37.012Z",
+    "duration": 3309,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "476c4100-9b14-4126-96cb-b482e5f599e3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\03-lupa-password.cy.js",
+      "file": "cypress\\e2e\\03-lupa-password.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "05b290c8-d204-459a-afbd-c895bd6021c2",
+          "title": "F3 - Lupa Password",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC-18 Kode kosong ditolak",
+              "fullTitle": "F3 - Lupa Password TC-18 Kode kosong ditolak",
+              "timedOut": null,
+              "duration": 1279,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\"#lupaPasswordButton\").click();\ncy.get(\"#lupaMessage\").should(\"be.visible\").and(\"contain.text\", \"Kode wajib diisi.\");\ncy.get(\"@forgot.all\").should(\"have.length\", 0);",
+              "err": {},
+              "uuid": "ed778658-03a4-4627-b42f-f9696ffe3a11",
+              "parentUUID": "05b290c8-d204-459a-afbd-c895bd6021c2",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-19 Kode 1 karakter ditolak (minimal 2 karakter)",
+              "fullTitle": "F3 - Lupa Password TC-19 Kode 1 karakter ditolak (minimal 2 karakter)",
+              "timedOut": null,
+              "duration": 1138,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\"#lupaKode\").type(\"3\");\ncy.get(\"#lupaPasswordButton\").click();\ncy.get(\"#lupaMessage\").should(\"be.visible\").and(\"contain.text\", \"Kode harus 2 sampai 20 karakter.\");\ncy.get(\"@forgot.all\").should(\"have.length\", 0);",
+              "err": {},
+              "uuid": "e3f6ee6e-6d8c-4ee7-9f1f-673ae7c17aea",
+              "parentUUID": "05b290c8-d204-459a-afbd-c895bd6021c2",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-20 Kode valid mengirim permintaan reset, pesan sukses tampil, tombol dikunci (cooldown)",
+              "fullTitle": "F3 - Lupa Password TC-20 Kode valid mengirim permintaan reset, pesan sukses tampil, tombol dikunci (cooldown)",
+              "timedOut": null,
+              "duration": 710,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\"#lupaKode\").type(\"3333\");\ncy.get(\"#lupaPasswordButton\").click();\n// request yang dikirim berisi kode yang diketik\ncy.wait(\"@forgot\").its(\"request.body\").should(\"deep.equal\", {\n  kode: \"3333\"\n});\ncy.get(\"#lupaMessage\").should(\"be.visible\").and(\"contain.text\", \"tautan reset telah dikirim\");\n// tombol dikunci dengan hitung mundur\ncy.get(\"#lupaPasswordButton\").should(\"be.disabled\").invoke(\"text\").should(\"match\", /Kirim ulang dalam \\d+ detik/);",
+              "err": {},
+              "uuid": "f5c02065-1069-4d29-ae04-4d32c069214e",
+              "parentUUID": "05b290c8-d204-459a-afbd-c895bd6021c2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ed778658-03a4-4627-b42f-f9696ffe3a11",
+            "e3f6ee6e-6d8c-4ee7-9f1f-673ae7c17aea",
+            "f5c02065-1069-4d29-ae04-4d32c069214e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3127,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

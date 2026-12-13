@@ -1,0 +1,22 @@
+
+{
+  "name": "lms-cypress-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pengujian otomatis E2E LMS dengan laporan Excel",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:login": "cypress run --spec cypress/e2e/01-login.cy.js",
+    "cy:run:pengguna": "cypress run --spec cypress/e2e/02-admin-pengguna.cy.js",
+    "cy:run:lupa": "cypress run --spec cypress/e2e/03-lupa-password.cy.js",
+    "test:report": "node scripts/run-and-report.js"
+  },
+"devDependencies": {
+  "cypress": "^16.5.1",
+  "exceljs": "^4.4.0",
+  "mochawesome": "^7.1.3",
+  "mochawesome-merge": "^5.1.1"
+}
+}

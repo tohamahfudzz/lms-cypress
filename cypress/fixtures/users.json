@@ -1,0 +1,5 @@
+{
+  "admin":    { "kode": "7777", "password": "admin",    "nama": "admin" },
+  "pengajar": { "kode": "4444", "password": "pengajar", "nama": "pengajar" },
+  "siswa":    { "kode": "3333", "password": "siswa",    "nama": "siswa" }
+}
